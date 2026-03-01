@@ -6,6 +6,7 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
     $description = $_POST["desc"];
     insertDpartement($name, $description);
 }
+
 ?>
 <!DOCTYPE html>
 <html lang="en">
@@ -32,11 +33,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
         form {
             width: 60%;
             border: 1px solid black;
-            border-radius: 9px;
+            border-radius: 5px;
             display: flex;
             flex-direction: column;
             gap: 5px;
-            padding: 12px;
+            padding: 20px;
         }
 
         form>input {
@@ -53,6 +54,8 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             background-color: blue;
             color: white;
             border: none;
+            font-weight: bold;
+            border-radius: 5px;
         }
     </style>
 </head>

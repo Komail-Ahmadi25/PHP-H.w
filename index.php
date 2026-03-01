@@ -1,9 +1,14 @@
 <?php
-// include('db.php');
-// $result = showDpartements();
+if (isset($_GET["message"])) {
+    $message = $_GET["message"];
+    echo "<script> alert('$messagPe') <script>";
+}
+include('db.php');
+$result = showDpartements();
 ?>
 <!DOCTYPE html>
 <html lang="en">
+
 
 <head>
     <meta charset="UTF-8">
@@ -12,7 +17,24 @@
 </head>
 
 <body>
-
+    <div>
+        <table>
+            <tr>
+                <th>ID</th>
+                <th>Name</th>
+                <th>DESC</th>
+                <th>Update</th>
+            </tr>
+            <?php while ($dep = $result->fetch_assoc()) { ?>
+                <tr>
+                    <td><?php echo $dep["id"] ?></td>
+                    <td><?php echo $dep["name"] ?></td>
+                    <td><?php echo $dep["description"] ?></td>
+                    <td><a href="update.php?id=" <?php echo $dep["id"] ?>Update</a></td>
+                </tr>
+            <?php } ?>
+        </table> $name = $_POST["name"];
+    </div>
 </body>
 
 </html>

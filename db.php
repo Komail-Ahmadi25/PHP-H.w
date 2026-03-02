@@ -31,6 +31,16 @@ function disValues($id)
 {
     $command = "SELECT * FROM dpartement WHERE id = '$id'";
     $connect = dbConnection();
-    $connect = $connect->query($command);
+    $result = $connect->query($command);
     return $result;
+}
+function delDepartment($id)
+{
+    $sql = "DELETE FROM dpartment WHERE id = '$id'";
+    $connection =  dbConnection();
+    if ($connection->query($sql)) {
+        header("location:index.php?toast=One item deleted");
+    } else {
+        header("location:index.php? Something went wrong");
+    }
 }

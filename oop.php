@@ -6,12 +6,21 @@
 class User
 {
     public $username;
-    public $emai;
-
-    public function __construct($name, $email)
+    private $email;
+    public function getEmail()
+    {
+        return $this->email;
+    }
+    public function setEmail($email)
+    {
+        if (strpos($email, '@') > -1) {
+            $this->email = $email;
+        }
+    }
+    public function __construct($name, $emailAddress)
     {
         $this->username = $name;
-        $this->email = $email;
+        $this->email = $emailAddress;
     }
 
     public function post()
@@ -21,13 +30,18 @@ class User
 
     public function addFriend()
     {
-        return "$this->username added a Friend";
+        return "$this->email added a Friend";
     }
 }
-$userOne = new User('Ali Ahmadi', 'aliahmadi@example.com');
-echo $userOne->post() . "<hr>";
-$userTwo = new User('Zahra Ahmadi', 'zahra@example.com');
-echo $userTwo->post();
+$user1 = new User('user1', 'user1@example.com');
+$user2 = new User('user2', 'user2@example.com');
+echo $user1->addFriend() . "<br>";
+$user2->setEmail();
+echo $user2->getEmail();
+// $userOne = new User('Ali Ahmadi', 'aliahmadi@example.com');
+// echo $userOne->post() . "<hr>";
+// $userTwo = new User('Zahra Ahmadi', 'zahra@example.com');
+// echo $userTwo->post();
 // echo $userOne->username . "<br>";
 // echo $userOne->email . "<br>";
 // echo $userOne->post() . "<br>";

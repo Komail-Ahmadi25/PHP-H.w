@@ -1,32 +1,33 @@
 <?php
-abstract class Animal{
-    public function sound(){
-        echo "Animal Can Make Sound";
-    }
-    abstract public function move();
-}
-class Cat extends Animal{
-    public function move(){
-        echo "Cat moving with 4 legs";
-    }
-}
-class Bird extends Animal{
-    public function move(){
-        echo "Bird moving with feather";
-    }
-}
-interface Shape{
-    public function Area();
-    public function ShapeType();
-}
-class Circle implements Shape{
-    public function Area(){
-    echo 3.14 * 5 * 5;
-    }
-    public function ShapeType(){
-        echo "The shape of a is rounded";
-    }
-}
+// 
+// abstract class Animal{
+//     public function sound(){
+//         echo "Animal Can Make Sound";
+//     }
+//     abstract public function move();
+// }
+// class Cat extends Animal{
+//     public function move(){
+//         echo "Cat moving with 4 legs";
+//     }
+// }
+// class Bird extends Animal{
+//     public function move(){
+//         echo "Bird moving with feather";
+//     }
+// }
+// interface Shape{
+//     public function Area();
+//     public function ShapeType();
+// }
+// class Circle implements Shape{
+//     public function Area(){
+//     echo 3.14 * 5 * 5;
+//     }
+//     public function ShapeType(){
+//         echo "The shape of a is rounded";
+//     }
+// }
 // ========================================
 // class User{
 //     public $name;

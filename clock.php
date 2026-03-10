@@ -6,8 +6,9 @@ date_default_timezone_set("Asia/Kabul");
 // $now->add($interval);
 // echo $now->format('H:i:s');
 $now = new DateTime();
-$now = $now->format ('H:m:s');
+$now = $now->format ('Y:m:d:w:H:m:s');
 ?>
+    
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -28,7 +29,7 @@ $now = $now->format ('H:m:s');
             align-items: center; 
         }
         .box{
-            padding: 20px;
+         
             border: 1px soild black;
             border-radius: 12px;
         }
@@ -40,9 +41,38 @@ $now = $now->format ('H:m:s');
     </div>
     <script>
         let now = "<?php echo $now ?>".split(":");
-        let hour = parseInt(now[0]);
-        let minute = parseInt(now[1]);
-        let second = parseInt(now[2]);
+        let hour = parseInt(now[4]);
+        let minute = parseInt(now[5]);
+        let second = parseInt(now[6]);
+        let year = now[0];
+        let month = now[1];
+        let day = now [2];
+        let dayNumber = now[3];
+        console.log(dayNumber);
+        let dayName = "";
+        switch (dayNumber) {
+            case "1":
+                dayName = "دوشنبه"
+                break;
+            case "2":
+                dayName = "سه شنبه"
+                break;
+            case "3":
+                dayName = "چهار شنبه"
+                break;
+            case "4":
+                dayName = "پنج شنبه"
+                break;
+            case "5":
+                dayName = "جمعه"
+                break;
+            case "6":
+                dayName = "شنبه"
+                break;    
+            default:
+                dayName = "یک شنبه"
+                break;
+        }
         function showClock(){
             second++;
             if (second === 60) {
@@ -55,9 +85,13 @@ $now = $now->format ('H:m:s');
             }
             if(hour === 24){
                 hour = 0;
-            }
-            document.getElementById("clock").innerHTML = hour+":"+minute+":"+second;
+            }   padding: 20px;
+            document.getElementById("clock").innerHTML = 
+            String(hour).padStart(2,"0")+":"+String(minute).padStart(2,"0")+":"+String(second).padStart(2,"0")+"<br>"+
+            year+"/"+month+"/"+day+"<br>"+dayName;
+            document.getElementById("clock").style.cssText = "text-align: center; font-size: 28px; font-weight: 900; border:1px solid black; background: gray; color: white; font-family: monospace;"
         }
+        setInterval(showClock, 1000);
         showClock();
     </script>
 </body>
